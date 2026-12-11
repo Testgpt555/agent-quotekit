@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuoteKit — quotes for small service businesses</title>
+<meta name="description" content="A offline quote builder: import line items from CSV, set tax and discount, print a clean quote.">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header>
+  <h1>Quote<span>Kit</span></h1>
+  <span class="spacer"></span>
+  <button id="btn-import" class="ghost no-print">Import CSV</button>
+  <button id="btn-export" class="ghost no-print">Save JSON</button>
+  <label class="ghost no-print" style="border:1px solid var(--line);border-radius:9px;padding:8px 13px;cursor:pointer;font-size:14px">
+    Load JSON<input id="load-file" type="file" accept="application/json" hidden>
+  </label>
+  <button id="btn-print" class="primary">Print / PDF</button>
+  <button id="btn-clear" class="ghost no-print">Clear</button>
+</header>
+
+<main>
+  <section>
+    <div class="card">
+      <h2>Quote details</h2>
+      <div class="row two">
+        <div class="field"><label for="meta-business">Your business</label>
+          <input id="meta-business" placeholder="Bright Home Cleaning"></div>
+        <div class="field"><label for="meta-client">Client</label>
+          <input id="meta-client" placeholder="Acme Property Group"></div>
+      </div>
+      <div class="row three">
+        <div class="field"><label for="meta-quote">Quote no.</label>
+          <input id="meta-quote"></div>
+        <div class="field"><label for="meta-date">Date</label>
+          <input id="meta-date" type="date"></div>
+        <div class="field"><label for="meta-currency">Currency</label>
+          <select id="meta-currency">
+            <option>USD</option><option>EUR</option><option>GBP</option><option>ARS</option>
+          </select></div>
+      </div>
+      <div class="row two">
+        <div class="field"><label for="meta-taxPercent">Tax %</label>
+          <input id="meta-taxPercent" type="number" min="0" step="0.5"></div>
+        <div class="field"><label for="meta-discountPercent">Discount %</label>
+          <input id="meta-discountPercent" type="number" min="0" max="100" step="0.5"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h2>Line items</h2>
+      <table>
+        <thead><tr>
+          <th>Description</th><th style="width:110px">Qty</th>
+          <th style="width:130px">Rate</th><th style="width:120px">Amount</th><th></th>
+        </tr></thead>
+        <tbody id="lines"></tbody>
+      </table>
+      <button id="add-line" class="add no-print">+ Add row</button>
+
+      <div id="csv-panel" hidden style="margin-top:14px">
+        <label class="hint" for="csv-text">One line per item: <code>description,quantity,rate</code></label>
+        <textarea id="csv-text" placeholder='Deep clean, kitchen,2,45.50&#10;Office windows,1,120'></textarea>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:8px">
+          <button id="btn-parse-csv" class="no-print">Add these rows</button>
+          <label class="hint no-print" style="cursor:pointer">
+            or choose a file<input id="file" type="file" accept=".csv,text/csv" hidden>
+          </label>
+          <span id="csv-status" class="hint"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h2>Notes</h2>
+      <textarea id="meta-notes" placeholder="Payment terms, scope, anything the client should read."></textarea>
+    </div>
+  </section>
+
+  <aside>
+    <div class="card">
+      <h2>Summary</h2>
+      <div><strong id="title-business">Your business</strong></div>
+      <div class="hint" id="title-client"></div>
+      <div class="hint" id="title-quote"></div>
+      <div style="margin-top:14px">
+        <div class="totals"><span>Subtotal</span><span id="sum-subtotal">$0.00</span></div>
+        <div class="totals"><span>Discount</span><span id="sum-discount">−$0.00</span></div>
+        <div class="totals"><span>Tax</span><span id="sum-tax">$0.00</span></div>
+        <div class="totals total"><span>Total</span><span id="sum-total">$0.00</span></div>
+      </div>
+      <p class="hint">Everything stays in this browser: no account, no server, no upload.</p>
+    </div>
+  </aside>
+</main>
+
+<script src="assets/logic.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
